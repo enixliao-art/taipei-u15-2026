@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 臺北城市盃青少年棒球邀請賽｜每日戰況與複決賽樹狀圖</title>
+  <meta name="description" content="2026 臺北城市盃青少年棒球邀請賽每日賽程查詢、A–H 組戰績表與 16 強複決賽單淘汰樹狀圖。" />
+  <meta property="og:title" content="2026 臺北城市盃青少年棒球邀請賽｜每日戰況與複決賽樹狀圖" />
+  <meta property="og:description" content="每日賽程查詢、A–H 組戰績表與 16 強複決賽單淘汰樹狀圖" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#102340',
+              800: '#1B365D',
+              700: '#26497A',
+              100: '#E8EEF5',
+              50: '#F3F6FA',
+            },
+            clay: {
+              600: '#9A651F',
+              500: '#B47B2B',
+              100: '#F9F1E4',
+            },
+            crimson: {
+              600: '#A62639',
+              100: '#FBECEE',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F8FA;
+      color: #1E293B;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar for dense tables and bracket */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Bracket connector styling */
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: 150px 14px 150px 14px 150px 16px 186px 16px 150px 14px 150px 14px 150px;
+      align-items: stretch;
+      min-width: 1174px;
+    }
+    .bracket-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 10px;
+    }
+    .match-node {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .match-node:hover {
+      border-color: #1B365D;
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.08);
+    }
+    .match-node.highlighted {
+      border-color: #B47B2B;
+      box-shadow: 0 0 0 2px rgba(180, 123, 43, 0.22);
+    }
+    .conn-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+    .conn-pair-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .conn-pair-right::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 25%;
+      bottom: 25%;
+      width: 50%;
+      border-top: 1.5px solid #94A3B8;
+      border-bottom: 1.5px solid #94A3B8;
+      border-right: 1.5px solid #94A3B8;
+      border-top-right-radius: 3px;
+      border-bottom-right-radius: 3px;
+    }
+    .conn-pair-right::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 50%;
+      border-top: 1.5px solid #94A3B8;
+    }
+    .conn-pair-left {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .conn-pair-left::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      bottom: 25%;
+      width: 50%;
+      border-top: 1.5px solid #94A3B8;
+      border-bottom: 1.5px solid #94A3B8;
+      border-left: 1.5px solid #94A3B8;
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+    .conn-pair-left::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 50%;
+      border-top: 1.5px solid #94A3B8;
+    }
+    .conn-straight {
+      flex: 1;
+      position: relative;
+    }
+    .conn-straight::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1.5px solid #94A3B8;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Official Accent Stripe (3-color Taipei U15 emblem colors) -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-1/3 bg-clay-500"></div>
+    <div class="w-1/3 bg-navy-800"></div>
+    <div class="w-1/3 bg-crimson-600"></div>
+  </div>
+
+  <!-- Masthead Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-navy-800 text-white text-xs font-bold tracking-tight shrink-0">U15</span>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-lg font-bold text-navy-900 tracking-tight leading-snug">
+                2026 臺北城市盃青少年棒球邀請賽｜每日戰況與複決賽樹狀圖
+              </h1>
+              <p class="text-xs text-slate-500 truncate">
+                2026 Taipei U15 Baseball Invitational Tournament
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focal Progress Metric + Primary CTA -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div class="hidden md:flex items-center gap-4 pr-4 border-r border-slate-200">
+            <div class="text-right">
+              <div class="text-xs text-slate-500">賽事進度</div>
+              <div class="text-sm font-bold text-navy-900 tabular-nums">
+                <span id="hdrCompleted">0</span> <span class="text-slate-400 font-normal">/ 64 場</span>
+              </div>
+            </div>
+            <div class="w-24">
+              <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="hdrProgressBar" class="h-full bg-navy-800 rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div id="hdrSyncBadge" class="text-[11px] text-slate-500 mt-1 text-right">本機暫存模式</div>
+            </div>
+          </div>
+
+          <a
+            href="https://docs.google.com/spreadsheets/d/1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 transition-colors"
+          >
+            開啟 Google Sheets
+          </a>
+          <button
+            id="openQuickEntryBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-navy-800 rounded-md hover:bg-navy-900 transition-colors cursor-pointer"
+          >
+            快速登錄比分
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-2 pb-2.5 border-t border-slate-100" aria-label="主要功能分頁">
+        <button type="button" data-tab="bracket" class="tab-btn px-4 py-2 text-sm font-semibold rounded-md bg-navy-800 text-white border border-navy-800 shadow-sm whitespace-nowrap transition-colors duration-150 cursor-pointer">
+          複決賽樹狀圖
+        </button>
+        <button type="button" data-tab="schedule" class="tab-btn px-4 py-2 text-sm font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200 hover:bg-clay-100 hover:text-navy-900 hover:border-clay-500 whitespace-nowrap transition-colors duration-150 cursor-pointer">
+          每日賽程查詢
+        </button>
+        <button type="button" data-tab="standings" class="tab-btn px-4 py-2 text-sm font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200 hover:bg-clay-100 hover:text-navy-900 hover:border-clay-500 whitespace-nowrap transition-colors duration-150 cursor-pointer">
+          分組戰績表 (A–H)
+        </button>
+        <button type="button" data-tab="deploy" class="tab-btn px-4 py-2 text-sm font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200 hover:bg-clay-100 hover:text-navy-900 hover:border-clay-500 whitespace-nowrap transition-colors duration-150 cursor-pointer">
+          Google Workspace 部署
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact Tournament Info Strip -->
+  <div class="bg-navy-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span><strong class="text-navy-900">賽期：</strong>2026/12/19 (六) – 12/23 (三)</span>
+        <span><strong class="text-navy-900">規模：</strong>32 隊分 8 組（各組取前二晉級 16 強）</span>
+        <span><strong class="text-navy-900">場地：</strong>新生、三重、觀山D/E、重新、中山、大都會</span>
+      </div>
+      <div class="text-slate-500">
+        規則：左隊先攻（一壘側）、右隊先守（三壘側）；G61–G64 擲銅板決定攻守
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: BRACKET (樹狀圖) ==================== -->
+    <section id="tab-bracket" class="tab-panel space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">複、決賽 16 強單淘汰樹狀圖</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            點擊任一場次即可直接輸入或修改比分，勝隊將自動晉級下一輪（G63 季軍賽為 G61 敗 vs G62 敗）。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <label for="bracketHighlightInput" class="sr-only">高亮查詢球隊</label>
+            <input
+              id="bracketHighlightInput"
+              type="text"
+              placeholder="輸入球隊名稱高亮路徑..."
+              class="w-48 sm:w-56 px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"
+            />
+          </div>
+          <button
+            id="toggleDrawPanelBtn"
+            type="button"
+            class="px-3 py-1.5 text-xs sm:text-sm font-medium text-navy-800 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+          >
+            設定複賽抽籤 (複1–複16)
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Draw Assignment Panel (複1~複16) -->
+      <div id="drawPanel" class="hidden bg-white border border-slate-200 rounded-lg p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-sm font-bold text-navy-900">複賽 16 強抽籤籤位設定</h3>
+            <p class="text-xs text-slate-500">
+              依大會規定：<strong>分組第一抽雙號籤</strong>（複2, 4, 6, 8, 10, 12, 14, 16）、<strong>分組第二抽單號籤</strong>（複1, 3, 5, 7, 9, 11, 13, 15），不分組別重新抽籤。
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="autoSeedFromStandingsBtn"
+              type="button"
+              class="px-3 py-1.5 text-xs font-medium text-navy-800 bg-navy-50 border border-navy-100 rounded hover:bg-navy-100 cursor-pointer"
+            >
+              帶入目前各組前二名
+            </button>
+            <button
+              id="clearDrawBtn"
+              type="button"
+              class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-300 rounded hover:bg-slate-50 cursor-pointer"
+            >
+              清空籤位
+            </button>
+          </div>
+        </div>
+        <div id="drawSlotsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+      </div>
+
+      <!-- Bracket Tree Container -->
+      <div class="bg-white border border-slate-200 rounded-lg p-4 overflow-x-auto">
+        <!-- Round Column Headers -->
+        <div class="bracket-grid pb-2.5 mb-3 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500 text-center">
+          <div>16強 · 12/21</div>
+          <div></div>
+          <div>8強 · 12/21</div>
+          <div></div>
+          <div>準決賽 · 12/22</div>
+          <div></div>
+          <div class="text-clay-600">冠軍賽 &amp; 季軍賽 · 12/23</div>
+          <div></div>
+          <div>準決賽 · 12/22</div>
+          <div></div>
+          <div>8強 · 12/21</div>
+          <div></div>
+          <div>16強 · 12/21</div>
+        </div>
+
+        <!-- Actual Bracket Tree -->
+        <div id="bracketTreeContainer" class="bracket-grid py-1"></div>
+      </div>
+
+      <!-- Champion / Medalist Summary Strip -->
+      <div id="podiumStrip" class="bg-white border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <div class="flex flex-wrap items-center gap-6">
+          <div>
+            <span class="text-xs text-slate-500 block">冠軍 (G64 勝)</span>
+            <span id="podium1" class="font-bold text-clay-600">尚未產生</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <span class="text-xs text-slate-500 block">亞軍 (G64 敗)</span>
+            <span id="podium2" class="font-semibold text-navy-900">尚未產生</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <span class="text-xs text-slate-500 block">季軍 (G63 勝)</span>
+            <span id="podium3" class="font-semibold text-navy-900">尚未產生</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+          <div>
+            <span class="text-xs text-slate-500 block">殿軍 (G63 敗)</span>
+            <span id="podium4" class="font-medium text-slate-700">尚未產生</span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500">
+          分組第一抽雙號籤、分組第二抽單號籤，晉級球隊不分組別重新抽籤
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SCHEDULE & SEARCH (每日賽程查詢) ==================== -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">每日賽程與戰況查詢（全 64 場）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            支援依球隊、日期、球場、分組或場次編號即時查詢；點選任一場次「登錄」即可更新比分。
+          </p>
+        </div>
+        <div class="text-xs text-slate-500 tabular-nums">
+          顯示 <strong id="scheduleMatchCount" class="text-navy-900">64</strong> / 64 場
+        </div>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <div class="bg-white border border-slate-200 rounded-lg p-3.5 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="searchQuery" class="block text-xs font-medium text-slate-600 mb-1">搜尋球隊或場次</label>
+            <input
+              id="searchQuery"
+              type="text"
+              placeholder="例如：長安、日本、49..."
+              class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"
+            />
+          </div>
+          <div>
+            <label for="filterVenue" class="block text-xs font-medium text-slate-600 mb-1">比賽球場</label>
+            <select id="filterVenue" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800">
+              <option value="ALL">全部 7 座球場</option>
+              <option value="新生棒球場">新生棒球場</option>
+              <option value="三重棒球場">三重棒球場</option>
+              <option value="觀山球場D">觀山球場D</option>
+              <option value="觀山球場E">觀山球場E</option>
+              <option value="重新棒球場">重新棒球場</option>
+              <option value="中山棒球場">中山棒球場</option>
+              <option value="大都會棒球場">大都會棒球場</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterGroup" class="block text-xs font-medium text-slate-600 mb-1">分組 / 階段</label>
+            <select id="filterGroup" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800">
+              <option value="ALL">全部賽程</option>
+              <option value="A組">A組 預賽</option>
+              <option value="B組">B組 預賽</option>
+              <option value="C組">C組 預賽</option>
+              <option value="D組">D組 預賽</option>
+              <option value="E組">E組 預賽</option>
+              <option value="F組">F組 預賽</option>
+              <option value="G組">G組 預賽</option>
+              <option value="H組">H組 預賽</option>
+              <option value="複賽">複賽 (16強 / 8強)</option>
+              <option value="決賽">決賽 (4強 / 季冠軍)</option>
+            </select>
+          </div>
+          <div>
+            <span class="block text-xs font-medium text-slate-600 mb-1">賽事狀態</span>
+            <div class="inline-flex w-full rounded-md border border-slate-300 overflow-hidden bg-slate-50" role="group" aria-label="賽事狀態篩選">
+              <button type="button" data-status="ALL" class="status-pill flex-1 py-1.5 text-xs font-semibold bg-navy-800 text-white cursor-pointer">全部</button>
+              <button type="button" data-status="PENDING" class="status-pill flex-1 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">未開賽</button>
+              <button type="button" data-status="DONE" class="status-pill flex-1 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">已完賽</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Segmented Date Selector (Single-tap) -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+          <span class="text-xs font-medium text-slate-500 mr-1">比賽日期：</span>
+          <button type="button" data-date="ALL" class="date-pill px-2.5 py-1 text-xs font-semibold rounded bg-navy-800 text-white cursor-pointer">全部日期</button>
+          <button type="button" data-date="12/19" class="date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">12/19 (六)</button>
+          <button type="button" data-date="12/20" class="date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">12/20 (日)</button>
+          <button type="button" data-date="12/21" class="date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">12/21 (一) 複賽</button>
+          <button type="button" data-date="12/22" class="date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">12/22 (二) 4強</button>
+          <button type="button" data-date="12/23" class="date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">12/23 (三) 決賽</button>
+          <button id="resetFiltersBtn" type="button" class="ml-auto text-xs text-slate-500 hover:text-navy-800 underline cursor-pointer">清除篩選</button>
+        </div>
+      </div>
+
+      <!-- High-Density Schedule Table -->
+      <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div class="overflow-x-auto max-h-[65vh]">
+          <table class="w-full text-sm border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 sticky top-0 z-20 text-xs font-semibold text-slate-600">
+              <tr>
+                <th class="py-2.5 px-3 text-center w-14 sticky left-0 bg-slate-50 z-30">場次</th>
+                <th class="py-2.5 px-3 text-center w-24">日期 / 時間</th>
+                <th class="py-2.5 px-3 text-left w-28">比賽地點</th>
+                <th class="py-2.5 px-3 text-center w-20">組別</th>
+                <th class="py-2.5 px-3 text-right">先攻球隊（一壘）</th>
+                <th class="py-2.5 px-3 text-center w-24">比數</th>
+                <th class="py-2.5 px-3 text-left">後攻球隊（三壘）</th>
+                <th class="py-2.5 px-3 text-left w-28">獲勝隊伍</th>
+                <th class="py-2.5 px-3 text-right w-20">操作</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GROUP STANDINGS (A~H組戰績) ==================== -->
+    <section id="tab-standings" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">預賽分組戰績表（A–H 組，共 32 隊）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            依據預賽 48 場比分自動即時統計；積分計算為「勝 2 分、和 1 分、敗 0 分」，依積分 → 勝場 → 得失分差排序，各組前 2 名晉級複賽。點擊隊名可篩選該隊賽程。
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-grp-view="ALL" class="grp-pill px-2.5 py-1 text-xs font-semibold rounded bg-navy-800 text-white cursor-pointer">全部 8 組</button>
+          <button type="button" data-grp-view="A組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">A</button>
+          <button type="button" data-grp-view="B組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">B</button>
+          <button type="button" data-grp-view="C組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">C</button>
+          <button type="button" data-grp-view="D組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">D</button>
+          <button type="button" data-grp-view="E組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">E</button>
+          <button type="button" data-grp-view="F組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">F</button>
+          <button type="button" data-grp-view="G組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">G</button>
+          <button type="button" data-grp-view="H組" class="grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">H</button>
+        </div>
+      </div>
+
+      <div id="standingsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GOOGLE WORKSPACE DEPLOY ==================== -->
+    <section id="tab-deploy" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">Google Workspace 上線部署與資料工具</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            本網站已內建 Google Apps Script 雙向串接介面；部署後工作人員只需每天在 Google Sheets 填比分，網站與樹狀圖就會自動同步更新。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-navy-800 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer">
+            匯出目前賽況 CSV
+          </button>
+          <button id="loadDemoBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-clay-600 bg-clay-100 border border-clay-500/30 rounded-md hover:bg-clay-100/80 cursor-pointer">
+            載入模擬比分預覽
+          </button>
+          <button id="clearAllScoresBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-crimson-600 bg-white border border-slate-300 rounded-md hover:bg-crimson-100/50 cursor-pointer">
+            清空所有比分
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Step Deployment Guide -->
+      <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
+        <div class="p-4">
+          <h3 class="text-sm font-bold text-navy-900">步驟 1：開啟已建立的 Google Sheets 戰況資料庫</h3>
+          <p class="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
+            系統已在您的 Google Drive 建立「2026 臺北城市盃青少年棒球邀請賽｜戰況資料庫」，內含「賽程與比分」、「分組戰績」、「複賽抽籤」三個連動分頁。
+          </p>
+          <div class="mt-2.5">
+            <a
+              href="https://docs.google.com/spreadsheets/d/1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-navy-800 rounded hover:bg-navy-900"
+            >
+              前往 Google Sheets 資料庫 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-navy-900">步驟 2：在試算表中加入 Apps Script 後端（Code.gs）與本網頁（index.html）</h3>
+              <p class="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                在試算表上方選單點擊「擴充功能 → Apps Script」，將下方程式碼貼入 <code class="px-1 py-0.5 bg-slate-100 rounded text-navy-900">Code.gs</code>，並新增一個 HTML 檔案命名為 <code class="px-1 py-0.5 bg-slate-100 rounded text-navy-900">index.html</code> 貼入本網頁原始碼。
+              </p>
+            </div>
+            <button id="copyGasCodeBtn" type="button" class="px-3 py-1.5 text-xs font-semibold text-navy-800 bg-navy-50 border border-navy-100 rounded hover:bg-navy-100 cursor-pointer">
+              複製 Code.gs 程式碼
+            </button>
+          </div>
+          <pre id="gasCodeBlock" class="mt-3 p-3.5 bg-slate-900 text-slate-100 rounded-md text-xs overflow-x-auto leading-relaxed font-mono"></pre>
+        </div>
+
+        <div class="p-4">
+          <h3 class="text-sm font-bold text-navy-900">步驟 3：部署為網頁應用程式（或嵌入 Google Sites）</h3>
+          <ol class="mt-1.5 text-xs text-slate-600 space-y-1 list-decimal list-inside max-w-2xl leading-relaxed">
+            <li>在 Apps Script 右上角點擊「部署 → 新增部署作業 → 網頁應用程式」。</li>
+            <li>執行身分選擇「我」，存取權選擇「所有人」（公開查詢戰況）或「貴機構內的任何人」。</li>
+            <li>點擊「部署」即可取得永久查詢網址；若要整合至官方網站，可開啟 <strong>Google Sites</strong> 選擇「插入 → 嵌入」貼上該網址即可。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fast Score Entry Modal (Non-blocking rapid sequential entry) -->
+  <div id="scoreModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3 bg-navy-800 text-white flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-sm font-bold">登錄比分</h3>
+          <p id="modalSubtitle" class="text-xs text-navy-100 mt-0.5"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 flex items-center justify-center rounded hover:bg-navy-700 text-white cursor-pointer" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <form id="scoreForm" class="p-4 space-y-4">
+        <!-- Quick Match Switcher -->
+        <div>
+          <label for="modalMatchSelect" class="block text-xs font-medium text-slate-600 mb-1">選擇場次（支援連續登錄）</label>
+          <select id="modalMatchSelect" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"></select>
+        </div>
+
+        <!-- Score Inputs -->
+        <div class="grid grid-cols-11 items-center gap-2 bg-slate-50 border border-slate-200 rounded-md p-3">
+          <div class="col-span-5">
+            <label for="inputAwayScore" id="labelAwayTeam" class="block text-xs font-semibold text-navy-900 truncate mb-1">先攻球隊</label>
+            <input
+              id="inputAwayScore"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="99"
+              placeholder="-"
+              class="w-full px-3 py-2 text-lg font-bold text-center tabular-nums bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"
+            />
+            <span class="block text-[11px] text-slate-500 mt-1 text-center">先攻（一壘側）</span>
+          </div>
+          <div class="col-span-1 text-center font-bold text-slate-400 text-lg">:</div>
+          <div class="col-span-5">
+            <label for="inputHomeScore" id="labelHomeTeam" class="block text-xs font-semibold text-navy-900 truncate mb-1">後攻球隊</label>
+            <input
+              id="inputHomeScore"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="99"
+              placeholder="-"
+              class="w-full px-3 py-2 text-lg font-bold text-center tabular-nums bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"
+            />
+            <span class="block text-[11px] text-slate-500 mt-1 text-center">後攻（三壘側）</span>
+          </div>
+        </div>
+
+        <div id="modalValidationMsg" class="hidden text-xs text-crimson-600 font-medium"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="clearSingleScoreBtn" type="button" class="px-3 py-2 text-xs font-medium text-slate-600 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer">
+            清除此場比分
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="saveAndNextBtn" type="button" class="px-3 py-2 text-xs font-medium text-navy-800 bg-navy-50 border border-navy-100 rounded-md hover:bg-navy-100 cursor-pointer">
+              儲存並換下一場
+            </button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-navy-800 rounded-md hover:bg-navy-900 cursor-pointer">
+              儲存比分
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-navy-900 text-white text-xs font-medium px-4 py-2.5 rounded-md shadow-lg transition-opacity"></div>
+
+  <script>
+    // =========================================================================
+    // 1. OFFICIAL TOURNAMENT DATA (100% Grounded in Uploaded Official Images)
+    // =========================================================================
+    const GROUPS = [
+      { id: 'A組', teams: [{ num: 1, name: '北市長安' }, { num: 2, name: '雲林東和' }, { num: 3, name: '屏東恆春' }, { num: 4, name: '日本松山' }] },
+      { id: 'B組', teams: [{ num: 5, name: '北市重慶' }, { num: 6, name: '臺南崇明' }, { num: 7, name: '竹縣關西' }, { num: 8, name: '韓國京畿道' }] },
+      { id: 'C組', teams: [{ num: 9, name: '桃園新明' }, { num: 10, name: '宜蘭內城' }, { num: 11, name: '高雄橋頭' }, { num: 12, name: '日本和歌山' }] },
+      { id: 'D組', teams: [{ num: 13, name: '新北二重' }, { num: 14, name: '屏東鶴聲' }, { num: 15, name: '韓國城南' }, { num: 16, name: '北市陽明' }] },
+      { id: 'E組', teams: [{ num: 17, name: '北市大附中' }, { num: 18, name: '金門金城' }, { num: 19, name: '竹市虎林' }, { num: 20, name: '日本大阪' }] },
+      { id: 'F組', teams: [{ num: 21, name: '新北新埔' }, { num: 22, name: '高雄忠孝' }, { num: 23, name: '花蓮三民' }, { num: 24, name: '日本中日本' }] },
+      { id: 'G組', teams: [{ num: 25, name: '北市興福' }, { num: 26, name: '臺中中山' }, { num: 27, name: '花蓮化仁' }, { num: 28, name: '日本東海' }] },
+      { id: 'H組', teams: [{ num: 29, name: '桃園仁和' }, { num: 30, name: '臺東卑南' }, { num: 31, name: '韓國首爾' }, { num: 32, name: '日本九州' }] },
+    ];
+
+    const ALL_TEAMS = GROUPS.flatMap(g => g.teams.map(t => ({ ...t, group: g.id })));
+
+    const BASE_MATCHES = [
+      // 12/19 (六) 場次 1~28
+      { id: 1, stage: '預賽', group: 'A組', date: '12/19', dow: '六', time: '08:00', venue: '新生棒球場', away: '北市長安', home: '雲林東和' },
+      { id: 2, stage: '預賽', group: 'A組', date: '12/19', dow: '六', time: '10:00', venue: '新生棒球場', away: '雲林東和', home: '屏東恆春' },
+      { id: 3, stage: '預賽', group: 'A組', date: '12/19', dow: '六', time: '12:00', venue: '新生棒球場', away: '日本松山', home: '北市長安' },
+      { id: 4, stage: '預賽', group: 'A組', date: '12/19', dow: '六', time: '14:00', venue: '新生棒球場', away: '屏東恆春', home: '日本松山' },
+      { id: 5, stage: '預賽', group: 'B組', date: '12/19', dow: '六', time: '08:00', venue: '觀山球場D', away: '北市重慶', home: '臺南崇明' },
+      { id: 6, stage: '預賽', group: 'B組', date: '12/19', dow: '六', time: '10:00', venue: '觀山球場D', away: '臺南崇明', home: '竹縣關西' },
+      { id: 7, stage: '預賽', group: 'B組', date: '12/19', dow: '六', time: '12:00', venue: '觀山球場D', away: '韓國京畿道', home: '北市重慶' },
+      { id: 8, stage: '預賽', group: 'B組', date: '12/19', dow: '六', time: '14:00', venue: '觀山球場D', away: '竹縣關西', home: '韓國京畿道' },
+      { id: 9, stage: '預賽', group: 'C組', date: '12/19', dow: '六', time: '08:00', venue: '觀山球場E', away: '桃園新明', home: '宜蘭內城' },
+      { id: 10, stage: '預賽', group: 'C組', date: '12/19', dow: '六', time: '10:00', venue: '觀山球場E', away: '宜蘭內城', home: '高雄橋頭' },
+      { id: 11, stage: '預賽', group: 'C組', date: '12/19', dow: '六', time: '12:00', venue: '觀山球場E', away: '日本和歌山', home: '桃園新明' },
+      { id: 12, stage: '預賽', group: 'C組', date: '12/19', dow: '六', time: '14:00', venue: '觀山球場E', away: '高雄橋頭', home: '日本和歌山' },
+      { id: 13, stage: '預賽', group: 'D組', date: '12/19', dow: '六', time: '08:00', venue: '三重棒球場', away: '新北二重', home: '屏東鶴聲' },
+      { id: 14, stage: '預賽', group: 'D組', date: '12/19', dow: '六', time: '10:00', venue: '三重棒球場', away: '屏東鶴聲', home: '韓國城南' },
+      { id: 15, stage: '預賽', group: 'D組', date: '12/19', dow: '六', time: '12:00', venue: '三重棒球場', away: '北市陽明', home: '新北二重' },
+      { id: 16, stage: '預賽', group: 'D組', date: '12/19', dow: '六', time: '14:00', venue: '三重棒球場', away: '韓國城南', home: '北市陽明' },
+      { id: 17, stage: '預賽', group: 'E組', date: '12/19', dow: '六', time: '08:00', venue: '重新棒球場', away: '北市大附中', home: '金門金城' },
+      { id: 18, stage: '預賽', group: 'E組', date: '12/19', dow: '六', time: '10:00', venue: '重新棒球場', away: '金門金城', home: '竹市虎林' },
+      { id: 19, stage: '預賽', group: 'E組', date: '12/19', dow: '六', time: '12:00', venue: '重新棒球場', away: '日本大阪', home: '北市大附中' },
+      { id: 20, stage: '預賽', group: 'E組', date: '12/19', dow: '六', time: '14:00', venue: '重新棒球場', away: '竹市虎林', home: '日本大阪' },
+      { id: 21, stage: '預賽', group: 'F組', date: '12/19', dow: '六', time: '08:00', venue: '中山棒球場', away: '新北新埔', home: '高雄忠孝' },
+      { id: 22, stage: '預賽', group: 'F組', date: '12/19', dow: '六', time: '10:00', venue: '中山棒球場', away: '高雄忠孝', home: '花蓮三民' },
+      { id: 23, stage: '預賽', group: 'F組', date: '12/19', dow: '六', time: '12:00', venue: '中山棒球場', away: '日本中日本', home: '新北新埔' },
+      { id: 24, stage: '預賽', group: 'F組', date: '12/19', dow: '六', time: '14:00', venue: '中山棒球場', away: '花蓮三民', home: '日本中日本' },
+      { id: 25, stage: '預賽', group: 'G組', date: '12/19', dow: '六', time: '08:00', venue: '大都會棒球場', away: '花蓮化仁', home: '北市興福' },
+      { id: 26, stage: '預賽', group: 'G組', date: '12/19', dow: '六', time: '10:00', venue: '大都會棒球場', away: '日本東海', home: '臺中中山' },
+      { id: 27, stage: '預賽', group: 'H組', date: '12/19', dow: '六', time: '12:00', venue: '大都會棒球場', away: '日本九州', home: '臺東卑南' },
+      { id: 28, stage: '預賽', group: 'H組', date: '12/19', dow: '六', time: '14:00', venue: '大都會棒球場', away: '韓國首爾', home: '桃園仁和' },
+      // 12/20 (日) 場次 29~48
+      { id: 29, stage: '預賽', group: 'A組', date: '12/20', dow: '日', time: '08:00', venue: '新生棒球場', away: '屏東恆春', home: '北市長安' },
+      { id: 30, stage: '預賽', group: 'A組', date: '12/20', dow: '日', time: '10:00', venue: '新生棒球場', away: '日本松山', home: '雲林東和' },
+      { id: 31, stage: '預賽', group: 'B組', date: '12/20', dow: '日', time: '12:00', venue: '新生棒球場', away: '韓國京畿道', home: '臺南崇明' },
+      { id: 32, stage: '預賽', group: 'B組', date: '12/20', dow: '日', time: '14:00', venue: '新生棒球場', away: '竹縣關西', home: '北市重慶' },
+      { id: 33, stage: '預賽', group: 'C組', date: '12/20', dow: '日', time: '08:00', venue: '三重棒球場', away: '日本和歌山', home: '宜蘭內城' },
+      { id: 34, stage: '預賽', group: 'C組', date: '12/20', dow: '日', time: '10:00', venue: '三重棒球場', away: '高雄橋頭', home: '桃園新明' },
+      { id: 35, stage: '預賽', group: 'D組', date: '12/20', dow: '日', time: '12:00', venue: '三重棒球場', away: '北市陽明', home: '屏東鶴聲' },
+      { id: 36, stage: '預賽', group: 'D組', date: '12/20', dow: '日', time: '14:00', venue: '三重棒球場', away: '韓國城南', home: '新北二重' },
+      { id: 37, stage: '預賽', group: 'E組', date: '12/20', dow: '日', time: '08:00', venue: '重新棒球場', away: '竹市虎林', home: '北市大附中' },
+      { id: 38, stage: '預賽', group: 'E組', date: '12/20', dow: '日', time: '10:00', venue: '重新棒球場', away: '日本大阪', home: '金門金城' },
+      { id: 39, stage: '預賽', group: 'F組', date: '12/20', dow: '日', time: '12:00', venue: '重新棒球場', away: '日本中日本', home: '高雄忠孝' },
+      { id: 40, stage: '預賽', group: 'F組', date: '12/20', dow: '日', time: '14:00', venue: '重新棒球場', away: '花蓮三民', home: '新北新埔' },
+      { id: 41, stage: '預賽', group: 'G組', date: '12/20', dow: '日', time: '08:00', venue: '中山棒球場', away: '北市興福', home: '臺中中山' },
+      { id: 42, stage: '預賽', group: 'G組', date: '12/20', dow: '日', time: '10:00', venue: '中山棒球場', away: '臺中中山', home: '花蓮化仁' },
+      { id: 43, stage: '預賽', group: 'G組', date: '12/20', dow: '日', time: '12:00', venue: '中山棒球場', away: '日本東海', home: '北市興福' },
+      { id: 44, stage: '預賽', group: 'G組', date: '12/20', dow: '日', time: '14:00', venue: '中山棒球場', away: '花蓮化仁', home: '日本東海' },
+      { id: 45, stage: '預賽', group: 'H組', date: '12/20', dow: '日', time: '08:00', venue: '大都會棒球場', away: '桃園仁和', home: '臺東卑南' },
+      { id: 46, stage: '預賽', group: 'H組', date: '12/20', dow: '日', time: '10:00', venue: '大都會棒球場', away: '臺東卑南', home: '韓國首爾' },
+      { id: 47, stage: '預賽', group: 'H組', date: '12/20', dow: '日', time: '12:00', venue: '大都會棒球場', away: '日本九州', home: '桃園仁和' },
+      { id: 48, stage: '預賽', group: 'H組', date: '12/20', dow: '日', time: '14:00', venue: '大都會棒球場', away: '韓國首爾', home: '日本九州' },
+      // 12/21 (一) 複賽 16強 & 8強 場次 49~60
+      { id: 49, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '08:00', venue: '新生棒球場', awaySlot: '複1', homeSlot: '複2' },
+      { id: 50, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '10:00', venue: '新生棒球場', awaySlot: '複3', homeSlot: '複4' },
+      { id: 51, stage: '複賽8強', group: '複賽', date: '12/21', dow: '一', time: '12:00', venue: '新生棒球場', awayFrom: { match: 49, type: 'W' }, homeFrom: { match: 50, type: 'W' } },
+      { id: 52, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '08:00', venue: '三重棒球場', awaySlot: '複5', homeSlot: '複6' },
+      { id: 53, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '10:00', venue: '三重棒球場', awaySlot: '複7', homeSlot: '複8' },
+      { id: 54, stage: '複賽8強', group: '複賽', date: '12/21', dow: '一', time: '12:00', venue: '三重棒球場', awayFrom: { match: 52, type: 'W' }, homeFrom: { match: 53, type: 'W' } },
+      { id: 55, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '08:00', venue: '觀山球場D', awaySlot: '複9', homeSlot: '複10' },
+      { id: 56, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '10:00', venue: '觀山球場D', awaySlot: '複11', homeSlot: '複12' },
+      { id: 57, stage: '複賽8強', group: '複賽', date: '12/21', dow: '一', time: '12:00', venue: '觀山球場D', awayFrom: { match: 55, type: 'W' }, homeFrom: { match: 56, type: 'W' } },
+      { id: 58, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '08:00', venue: '觀山球場E', awaySlot: '複13', homeSlot: '複14' },
+      { id: 59, stage: '複賽16強', group: '複賽', date: '12/21', dow: '一', time: '10:00', venue: '觀山球場E', awaySlot: '複15', homeSlot: '複16' },
+      { id: 60, stage: '複賽8強', group: '複賽', date: '12/21', dow: '一', time: '12:00', venue: '觀山球場E', awayFrom: { match: 58, type: 'W' }, homeFrom: { match: 59, type: 'W' } },
+      // 12/22 (二) 準決賽 場次 61~62
+      { id: 61, stage: '準決賽', group: '決賽', date: '12/22', dow: '二', time: '09:00', venue: '新生棒球場', awayFrom: { match: 51, type: 'W' }, homeFrom: { match: 54, type: 'W' } },
+      { id: 62, stage: '準決賽', group: '決賽', date: '12/22', dow: '二', time: '12:00', venue: '新生棒球場', awayFrom: { match: 57, type: 'W' }, homeFrom: { match: 60, type: 'W' } },
+      // 12/23 (三) 季軍賽 & 冠軍賽 場次 63~64
+      { id: 63, stage: '季軍賽', group: '決賽', date: '12/23', dow: '三', time: '09:00', venue: '新生棒球場', awayFrom: { match: 61, type: 'L' }, homeFrom: { match: 62, type: 'L' } },
+      { id: 64, stage: '冠軍賽', group: '決賽', date: '12/23', dow: '三', time: '12:00', venue: '新生棒球場', awayFrom: { match: 61, type: 'W' }, homeFrom: { match: 62, type: 'W' } },
+    ];
+
+    const STORAGE_KEY = 'taipei_u15_2026_state_v1';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbze3Dnc_X9MVoqA57WcBzRhXiPvoAJjlBYtU4qJ7JrDfFWUNwJyZf-4qDZAPc6lqT_ckA/exec';
+    const isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+    let isGasApiConnected = false;
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      activeTab: 'bracket',
+      scores: {},     // { [matchId]: { away: number|null, home: number|null } }
+      draw: {},       // { '複1': '北市長安', ... }
+      filters: {
+        query: '',
+        venue: 'ALL',
+        group: 'ALL',
+        date: 'ALL',
+        status: 'ALL',
+      },
+      standingsGroup: 'ALL',
+      bracketHighlight: '',
+      modalMatchId: 49,
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.scores = parsed.scores || {};
+            state.draw = parsed.draw || {};
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed frames
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          scores: state.scores,
+          draw: state.draw,
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // 3. DERIVED COMPUTATIONS (MATCH RESOLUTION & STANDINGS)
+    // =========================================================================
+    function getResolvedMatches() {
+      const map = {};
+      const list = [];
+
+      for (const m of BASE_MATCHES) {
+        const sc = state.scores[m.id] || { away: null, home: null };
+        const awayScore = (sc.away !== null && sc.away !== '' && !Number.isNaN(Number(sc.away))) ? Number(sc.away) : null;
+        const homeScore = (sc.home !== null && sc.home !== '' && !Number.isNaN(Number(sc.home))) ? Number(sc.home) : null;
+
+        let awayTeam = m.away || '';
+        let homeTeam = m.home || '';
+        let awayIsPlaceholder = false;
+        let homeIsPlaceholder = false;
+
+        if (m.awaySlot) {
+          awayTeam = state.draw[m.awaySlot] || m.awaySlot;
+          awayIsPlaceholder = !state.draw[m.awaySlot];
+        } else if (m.awayFrom) {
+          const prev = map[m.awayFrom.match];
+          const resolved = m.awayFrom.type === 'W' ? prev.winner : prev.loser;
+          if (resolved && resolved !== '和局') {
+            awayTeam = resolved;
+          } else {
+            awayTeam = m.awayFrom.match + (m.awayFrom.type === 'W' ? '勝' : '敗');
+            awayIsPlaceholder = true;
+          }
+        }
+
+        if (m.homeSlot) {
+          homeTeam = state.draw[m.homeSlot] || m.homeSlot;
+          homeIsPlaceholder = !state.draw[m.homeSlot];
+        } else if (m.homeFrom) {
+          const prev = map[m.homeFrom.match];
+          const resolved = m.homeFrom.type === 'W' ? prev.winner : prev.loser;
+          if (resolved && resolved !== '和局') {
+            homeTeam = resolved;
+          } else {
+            homeTeam = m.homeFrom.match + (m.homeFrom.type === 'W' ? '勝' : '敗');
+            homeIsPlaceholder = true;
+          }
+        }
+
+        const isDone = awayScore !== null && homeScore !== null;
+        let winner = '';
+        let loser = '';
+        if (isDone) {
+          if (awayScore > homeScore) {
+            winner = awayTeam;
+            loser = homeTeam;
+          } else if (homeScore > awayScore) {
+            winner = homeTeam;
+            loser = awayTeam;
+          } else {
+            winner = '和局';
+            loser = '和局';
+          }
+        }
+
+        const item = {
+          ...m,
+          awayTeam,
+          homeTeam,
+          awayIsPlaceholder,
+          homeIsPlaceholder,
+          awayScore,
+          homeScore,
+          isDone,
+          winner,
+          loser,
+        };
+        map[m.id] = item;
+        list.push(item);
+      }
+      return { list, map };
+    }
+
+    function computeGroupStandings(resolvedList) {
+      const prelimMatches = resolvedList.filter(m => m.stage === '預賽' && m.isDone);
+      const result = {};
+
+      for (const g of GROUPS) {
+        const rows = g.teams.map(t => ({
+          group: g.id,
+          num: t.num,
+          name: t.name,
+          played: 0,
+          w: 0,
+          d: 0,
+          l: 0,
+          rf: 0,
+          ra: 0,
+          diff: 0,
+          pts: 0,
+        }));
+        const byName = Object.fromEntries(rows.map(r => [r.name, r]));
+
+        for (const m of prelimMatches) {
+          if (m.group !== g.id) continue;
+          const a = byName[m.awayTeam];
+          const h = byName[m.homeTeam];
+          if (!a || !h) continue;
+
+          a.played += 1;
+          h.played += 1;
+          a.rf += m.awayScore;
+          a.ra += m.homeScore;
+          h.rf += m.homeScore;
+          h.ra += m.awayScore;
+
+          if (m.awayScore > m.homeScore) {
+            a.w += 1; a.pts += 2;
+            h.l += 1;
+          } else if (m.homeScore > m.awayScore) {
+            h.w += 1; h.pts += 2;
+            a.l += 1;
+          } else {
+            a.d += 1; a.pts += 1;
+            h.d += 1; h.pts += 1;
+          }
+        }
+
+        for (const r of rows) {
+          r.diff = r.rf - r.ra;
+        }
+
+        rows.sort((a, b) => {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          if (b.w !== a.w) return b.w - a.w;
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          if (b.rf !== a.rf) return b.rf - a.rf;
+          return a.num - b.num;
+        });
+
+        result[g.id] = rows;
+      }
+      return result;
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHeaderStats(resolvedList) {
+      const doneCount = resolvedList.filter(m => m.isDone).length;
+      const pct = Math.round((doneCount / 64) * 100);
+      document.getElementById('hdrCompleted').textContent = String(doneCount);
+      document.getElementById('hdrProgressBar').style.width = pct + '%';
+      document.getElementById('hdrSyncBadge').textContent = (isGasEnv || isGasApiConnected) ? '已連線 Google Sheets' : '本機暫存模式';
+    }
+
+    function renderMatchCardHtml(m, options = {}) {
+      const q = state.bracketHighlight.trim().toLowerCase();
+      const isHl = q && (
+        m.awayTeam.toLowerCase().includes(q) ||
+        m.homeTeam.toLowerCase().includes(q) ||
+        String(m.id) === q
+      );
+
+      const awayWon = m.isDone && m.winner === m.awayTeam;
+      const homeWon = m.isDone && m.winner === m.homeTeam;
+      const isFinal = m.id === 64;
+      const isThird = m.id === 63;
+
+      const headerBg = isFinal
+        ? 'bg-navy-800 text-white'
+        : isThird
+          ? 'bg-slate-700 text-white'
+          : 'bg-slate-50 text-slate-600 border-b border-slate-200';
+
+      const titleBadge = isFinal ? ' 冠軍賽' : isThird ? ' 季軍賽' : '';
+      const venueShort = m.venue.replace('棒球場', '').replace('球場', '');
+      const metaLabel = (isFinal || isThird) ? `${m.time} ${venueShort}` : `${m.time} ${venueShort}`;
+
+      return `
+        <button
+          type="button"
+          data-edit-match="${m.id}"
+          class="match-node w-full text-left overflow-hidden cursor-pointer ${isHl ? 'highlighted' : ''}"
+          title="點擊登錄或修改第 ${m.id} 場比分"
+        >
+          <div class="px-2 py-1 flex items-center justify-between gap-1 text-[11px] whitespace-nowrap ${headerBg}">
+            <span class="font-bold tabular-nums">【${m.id}】${escapeHtml(titleBadge)}</span>
+            <span class="tabular-nums opacity-90">${escapeHtml(metaLabel)}</span>
+          </div>
+          <div class="divide-y divide-slate-100 text-xs">
+            <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 ${awayWon ? 'bg-clay-100/70 font-bold text-navy-900' : 'text-slate-700'}">
+              <span class="truncate ${m.awayIsPlaceholder ? 'text-slate-400 font-normal' : ''}">${escapeHtml(m.awayTeam)}</span>
+              <span class="tabular-nums font-semibold ${m.awayScore === null ? 'text-slate-300' : awayWon ? 'text-clay-600' : 'text-slate-600'}">
+                ${m.awayScore === null ? '-' : m.awayScore}
+              </span>
+            </div>
+            <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 ${homeWon ? 'bg-clay-100/70 font-bold text-navy-900' : 'text-slate-700'}">
+              <span class="truncate ${m.homeIsPlaceholder ? 'text-slate-400 font-normal' : ''}">${escapeHtml(m.homeTeam)}</span>
+              <span class="tabular-nums font-semibold ${m.homeScore === null ? 'text-slate-300' : homeWon ? 'text-clay-600' : 'text-slate-600'}">
+                ${m.homeScore === null ? '-' : m.homeScore}
+              </span>
+            </div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderBracket(resolvedMap) {
+      const container = document.getElementById('bracketTreeContainer');
+      const m = id => resolvedMap[id];
+
+      container.innerHTML = `
+        <!-- Col 1: Left R16 (49, 50, 52, 53) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(49))}${renderMatchCardHtml(m(50))}
+          ${renderMatchCardHtml(m(52))}${renderMatchCardHtml(m(53))}
+        </div>
+
+        <!-- Conn 1->2 -->
+        <div class="conn-col">
+          <div class="conn-pair-right"></div>
+          <div class="conn-pair-right"></div>
+        </div>
+
+        <!-- Col 2: Left QF (51, 54) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(51))}${renderMatchCardHtml(m(54))}
+        </div>
+
+        <!-- Conn 2->3 -->
+        <div class="conn-col">
+          <div class="conn-pair-right"></div>
+        </div>
+
+        <!-- Col 3: Left SF (61) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(61))}
+        </div>
+
+        <!-- Conn 3->Center -->
+        <div class="conn-col">
+          <div class="conn-straight"></div>
+        </div>
+
+        <!-- Col 4: Championship (64) & 3rd Place (63) -->
+        <div class="bracket-col justify-center gap-5">
+          <div>
+            <div class="text-[11px] font-bold text-clay-600 text-center mb-1 tracking-wide">CHAMPIONSHIP FINAL</div>
+            ${renderMatchCardHtml(m(64))}
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 text-center mb-1">3RD PLACE MATCH</div>
+            ${renderMatchCardHtml(m(63))}
+          </div>
+        </div>
+
+        <!-- Conn Center<-5 -->
+        <div class="conn-col">
+          <div class="conn-straight"></div>
+        </div>
+
+        <!-- Col 5: Right SF (62) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(62))}
+        </div>
+
+        <!-- Conn 5<-6 -->
+        <div class="conn-col">
+          <div class="conn-pair-left"></div>
+        </div>
+
+        <!-- Col 6: Right QF (57, 60) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(57))}${renderMatchCardHtml(m(60))}
+        </div>
+
+        <!-- Conn 6<-7 -->
+        <div class="conn-col">
+          <div class="conn-pair-left"></div>
+          <div class="conn-pair-left"></div>
+        </div>
+
+        <!-- Col 7: Right R16 (55, 56, 58, 59) -->
+        <div class="bracket-col">
+          ${renderMatchCardHtml(m(55))}${renderMatchCardHtml(m(56))}
+          ${renderMatchCardHtml(m(58))}${renderMatchCardHtml(m(59))}
+        </div>
+      `;
+
+      // Update Podium Summary
+      const g64 = m(64);
+      const g63 = m(63);
+      document.getElementById('podium1').textContent = (g64.isDone && g64.winner !== '和局') ? g64.winner : '尚未產生';
+      document.getElementById('podium2').textContent = (g64.isDone && g64.loser !== '和局') ? g64.loser : '尚未產生';
+      document.getElementById('podium3').textContent = (g63.isDone && g63.winner !== '和局') ? g63.winner : '尚未產生';
+      document.getElementById('podium4').textContent = (g63.isDone && g63.loser !== '和局') ? g63.loser : '尚未產生';
+    }
+
+    function renderDrawSlots() {
+      const grid = document.getElementById('drawSlotsGrid');
+      const teamOptions = ALL_TEAMS.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.group)} · ${escapeHtml(t.name)}</option>`).join('');
+
+      let html = '';
+      for (let i = 1; i <= 16; i++) {
+        const slot = '複' + i;
+        const isEven = i % 2 === 0;
+        html += `
+          <div class="space-y-1">
+            <label for="draw_${i}" class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-navy-900">${slot}</span>
+              <span class="${isEven ? 'text-clay-600' : 'text-slate-500'}">${isEven ? '分組第1' : '分組第2'}</span>
+            </label>
+            <select
+              id="draw_${i}"
+              data-slot="${slot}"
+              class="draw-slot-select w-full px-2 py-1.5 text-xs bg-white border border-slate-300 rounded focus:outline-none focus:border-navy-800"
+            >
+              <option value="">-- 未抽籤 --</option>
+              ${teamOptions}
+            </select>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.draw-slot-select').forEach(sel => {
+        sel.value = state.draw[sel.dataset.slot] || '';
+      });
+    }
+
+    function renderScheduleTable(resolvedList) {
+      const { query, venue, group, date, status } = state.filters;
+      const q = query.trim().toLowerCase();
+
+      const filtered = resolvedList.filter(m => {
+        if (venue !== 'ALL' && m.venue !== venue) return false;
+        if (group !== 'ALL' && m.group !== group) return false;
+        if (date !== 'ALL' && m.date !== date) return false;
+        if (status === 'DONE' && !m.isDone) return false;
+        if (status === 'PENDING' && m.isDone) return false;
+        if (q) {
+          const hay = `${m.id} ${m.awayTeam} ${m.homeTeam} ${m.venue} ${m.group} ${m.stage}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('scheduleMatchCount').textContent = String(filtered.length);
+      const tbody = document.getElementById('scheduleTableBody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 text-center text-slate-500">
+              <div class="text-sm font-medium text-slate-700">找不到符合條件的場次</div>
+              <button type="button" id="emptyResetBtn" class="mt-2 px-3 py-1.5 text-xs font-medium text-navy-800 bg-navy-50 rounded hover:bg-navy-100 cursor-pointer">
+                重設所有篩選條件
+              </button>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const awayWon = m.isDone && m.winner === m.awayTeam;
+        const homeWon = m.isDone && m.winner === m.homeTeam;
+        const scoreCell = m.isDone
+          ? `<span class="font-bold tabular-nums text-navy-900">${m.awayScore} : ${m.homeScore}</span>`
+          : `<span class="text-slate-400 tabular-nums">- : -</span>`;
+
+        const stageLabel = m.stage === '預賽' ? m.group : m.stage;
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors">
+            <td class="py-2 px-3 text-center font-semibold tabular-nums text-navy-900 sticky left-0 bg-white">${m.id}</td>
+            <td class="py-2 px-3 text-center tabular-nums text-slate-600 whitespace-nowrap">${m.date} (${m.dow}) ${m.time}</td>
+            <td class="py-2 px-3 text-left text-slate-700 whitespace-nowrap">${escapeHtml(m.venue)}</td>
+            <td class="py-2 px-3 text-center whitespace-nowrap">
+              <span class="text-xs font-medium ${m.group === '決賽' ? 'text-crimson-600 font-semibold' : m.group === '複賽' ? 'text-clay-600 font-semibold' : 'text-slate-600'}">
+                ${escapeHtml(stageLabel)}
+              </span>
+            </td>
+            <td class="py-2 px-3 text-right whitespace-nowrap ${awayWon ? 'font-bold text-navy-900' : m.awayIsPlaceholder ? 'text-slate-400' : 'text-slate-700'}">
+              ${escapeHtml(m.awayTeam)}
+            </td>
+            <td class="py-2 px-3 text-center whitespace-nowrap">${scoreCell}</td>
+            <td class="py-2 px-3 text-left whitespace-nowrap ${homeWon ? 'font-bold text-navy-900' : m.homeIsPlaceholder ? 'text-slate-400' : 'text-slate-700'}">
+              ${escapeHtml(m.homeTeam)}
+            </td>
+            <td class="py-2 px-3 text-left whitespace-nowrap ${m.winner ? 'font-medium text-navy-800' : 'text-slate-400'}">
+              ${m.winner ? escapeHtml(m.winner) : '-'}
+            </td>
+            <td class="py-2 px-3 text-right whitespace-nowrap">
+              <button
+                type="button"
+                data-edit-match="${m.id}"
+                class="px-2.5 py-1 text-xs font-medium rounded border cursor-pointer ${m.isDone ? 'border-slate-200 text-slate-600 hover:bg-slate-100' : 'border-navy-800/30 text-navy-800 bg-navy-50 hover:bg-navy-100'}"
+              >
+                ${m.isDone ? '修改' : '登錄'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderStandings(standingsMap) {
+      const grid = document.getElementById('standingsGrid');
+      const groupsToShow = state.standingsGroup === 'ALL'
+        ? GROUPS
+        : GROUPS.filter(g => g.id === state.standingsGroup);
+
+      grid.innerHTML = groupsToShow.map(g => {
+        const rows = standingsMap[g.id] || [];
+        const hasAnyPlayed = rows.some(r => r.played > 0);
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-navy-900">${escapeHtml(g.id)}</h3>
+              <span class="text-[11px] text-slate-500">取前 2 名晉級 16 強複賽</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead class="text-[11px] font-semibold text-slate-500 border-b border-slate-200 bg-white">
+                  <tr>
+                    <th class="py-2 px-2.5 text-center w-10">名次</th>
+                    <th class="py-2 px-2.5 text-left">球隊</th>
+                    <th class="py-2 px-2 text-right w-10">已賽</th>
+                    <th class="py-2 px-2 text-right w-10">勝</th>
+                    <th class="py-2 px-2 text-right w-10">和</th>
+                    <th class="py-2 px-2 text-right w-10">敗</th>
+                    <th class="py-2 px-2 text-right w-11">得分</th>
+                    <th class="py-2 px-2 text-right w-11">失分</th>
+                    <th class="py-2 px-2 text-right w-12">淨分</th>
+                    <th class="py-2 px-2.5 text-right w-12">積分</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${rows.map((r, idx) => {
+                    const isAdvancing = hasAnyPlayed && idx < 2;
+                    return `
+                      <tr class="${isAdvancing ? 'bg-clay-100/40' : 'hover:bg-slate-50'}">
+                        <td class="py-2 px-2.5 text-center tabular-nums font-semibold ${isAdvancing ? 'text-clay-600' : 'text-slate-400'}">${idx + 1}</td>
+                        <td class="py-2 px-2.5 text-left">
+                          <button type="button" data-filter-team="${escapeHtml(r.name)}" class="font-medium text-navy-900 hover:underline text-left cursor-pointer">
+                            <span class="text-[11px] text-slate-400 tabular-nums mr-1">${r.num}</span>${escapeHtml(r.name)}
+                          </button>
+                        </td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-600">${r.played || '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-700">${r.played ? r.w : '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-500">${r.played ? r.d : '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-500">${r.played ? r.l : '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-600">${r.played ? r.rf : '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums text-slate-600">${r.played ? r.ra : '-'}</td>
+                        <td class="py-2 px-2 text-right tabular-nums ${r.diff > 0 ? 'text-emerald-700' : r.diff < 0 ? 'text-crimson-600' : 'text-slate-400'}">${r.played ? (r.diff > 0 ? '+' + r.diff : r.diff) : '-'}</td>
+                        <td class="py-2 px-2.5 text-right tabular-nums font-bold text-navy-900">${r.played ? r.pts : '-'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const { list, map } = getResolvedMatches();
+      const standingsMap = computeGroupStandings(list);
+
+      renderHeaderStats(list);
+      renderBracket(map);
+      renderScheduleTable(list);
+      renderStandings(standingsMap);
+    }
+
+    // =========================================================================
+    // 5. SCORE MODAL LOGIC (RAPID SEQUENTIAL ENTRY)
+    // =========================================================================
+    function openScoreModal(matchId) {
+      const { list, map } = getResolvedMatches();
+      const targetId = matchId || (list.find(m => !m.isDone)?.id || 1);
+      state.modalMatchId = targetId;
+
+      const sel = document.getElementById('modalMatchSelect');
+      sel.innerHTML = list.map(m => {
+        const mark = m.isDone ? ` [${m.awayScore}:${m.homeScore}]` : '';
+        return `<option value="${m.id}">場次 ${m.id} (${m.date} ${m.time}) ${m.awayTeam} vs ${m.homeTeam}${mark}</option>`;
+      }).join('');
+      sel.value = String(targetId);
+
+      populateModalFields(map[targetId]);
+      document.getElementById('scoreModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputAwayScore').focus(), 40);
+    }
+
+    function populateModalFields(m) {
+      document.getElementById('modalTitle').textContent = `場次 ${m.id}｜${m.stage === '預賽' ? m.group + ' 預賽' : m.stage}`;
+      document.getElementById('modalSubtitle').textContent = `${m.date} (${m.dow}) ${m.time} · ${m.venue}`;
+      document.getElementById('labelAwayTeam').textContent = m.awayTeam;
+      document.getElementById('labelHomeTeam').textContent = m.homeTeam;
+      document.getElementById('inputAwayScore').value = m.awayScore !== null ? String(m.awayScore) : '';
+      document.getElementById('inputHomeScore').value = m.homeScore !== null ? String(m.homeScore) : '';
+      document.getElementById('modalValidationMsg').classList.add('hidden');
+    }
+
+    function closeScoreModal() {
+      document.getElementById('scoreModal').classList.add('hidden');
+    }
+
+    function saveCurrentModalScore(advanceToNext = false) {
+      const id = Number(document.getElementById('modalMatchSelect').value);
+      const rawA = document.getElementById('inputAwayScore').value.trim();
+      const rawH = document.getElementById('inputHomeScore').value.trim();
+      const errEl = document.getElementById('modalValidationMsg');
+
+      if (rawA === '' || rawH === '') {
+        errEl.textContent = '請同時輸入先攻與後攻球隊得分，或點擊「清除此場比分」。';
+        errEl.classList.remove('hidden');
+        return false;
+      }
+
+      const away = Number(rawA);
+      const home = Number(rawH);
+      if (Number.isNaN(away) || Number.isNaN(home) || away < 0 || home < 0) {
+        errEl.textContent = '得分必須為 0 以上的整數。';
+        errEl.classList.remove('hidden');
+        return false;
+      }
+
+      if (id >= 49 && away === home) {
+        errEl.textContent = '複決賽為單淘汰制，必須分出勝負才能晉級樹狀圖。';
+        errEl.classList.remove('hidden');
+        return false;
+      }
+
+      errEl.classList.add('hidden');
+      state.scores[id] = { away, home };
+      saveLocalState();
+      syncScoreToGas(id, away, home);
+      renderAll();
+      showToast(`已更新場次 ${id} 比分（${away} : ${home}）`);
+
+      if (advanceToNext) {
+        const nextId = id < 64 ? id + 1 : 1;
+        openScoreModal(nextId);
+      } else {
+        closeScoreModal();
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // 6. GOOGLE APPS SCRIPT (GAS) SYNC BRIDGE & CODE GENERATOR
+    // =========================================================================
+    function syncScoreToGas(matchId, awayScore, homeScore) {
+      if (isGasEnv) {
+        google.script.run
+          .withFailureHandler(() => showToast('同步至 Google Sheets 失敗，請確認權限'))
+          .saveMatchScore(matchId, awayScore, homeScore);
+        return;
+      }
+      if (GAS_API_URL) {
+        fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveScore', matchId, awayScore, homeScore }),
+        })
+          .then(res => res.json())
+          .then(res => {
+            if (!res || !res.ok) showToast('同步至 Google Sheets 失敗');
+          })
+          .catch(() => showToast('同步至 Google Sheets 失敗，目前保留於本機'));
+      }
+    }
+
+    function syncDrawToGas(slot, teamName) {
+      if (isGasEnv) {
+        google.script.run
+          .withFailureHandler(() => showToast('複賽籤位同步失敗'))
+          .saveBracketDraw(slot, teamName);
+        return;
+      }
+      if (GAS_API_URL) {
+        fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveDraw', slot, teamName }),
+        })
+          .then(res => res.json())
+          .then(res => {
+            if (!res || !res.ok) showToast('複賽籤位同步失敗');
+          })
+          .catch(() => showToast('複賽籤位同步失敗，目前保留於本機'));
+      }
+    }
+
+    function loadFromGasIfAvailable() {
+      if (isGasEnv) {
+        google.script.run
+          .withSuccessHandler(data => {
+            if (data && data.scores) state.scores = data.scores;
+            if (data && data.draw) state.draw = data.draw;
+            renderDrawSlots();
+            renderAll();
+            showToast('已從 Google Sheets 載入最新戰況');
+          })
+          .getTournamentData();
+        return;
+      }
+      if (GAS_API_URL) {
+        fetch(GAS_API_URL + '?action=data')
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(data => {
+            isGasApiConnected = true;
+            if (data && data.scores) state.scores = data.scores;
+            if (data && data.draw) state.draw = data.draw;
+            renderDrawSlots();
+            renderAll();
+            showToast('已從 Google Sheets 載入最新戰況');
+          })
+          .catch(() => {
+            isGasApiConnected = false;
+          });
+      }
+    }
+
+    const GAS_CODE = `// 2026 臺北城市盃青少年棒球邀請賽 - Google Apps Script 後端 (Code.gs)
+// 綁定試算表 ID：1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ
+
+const SPREADSHEET_ID = '1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('2026 臺北城市盃青少年棒球邀請賽｜每日戰況與複決賽樹狀圖')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function getTournamentData() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const matchSheet = ss.getSheetByName('賽程與比分');
+  const drawSheet = ss.getSheetByName('複賽抽籤');
+
+  const scores = {};
+  const matchRows = matchSheet.getRange(2, 1, 64, 10).getValues();
+  matchRows.forEach(row => {
+    const id = Number(row[0]);
+    const away = row[8];
+    const home = row[9];
+    if (id && away !== '' && home !== '') {
+      scores[id] = { away: Number(away), home: Number(home) };
+    }
+  });
+
+  const draw = {};
+  const drawRows = drawSheet.getRange(2, 1, 16, 3).getValues();
+  drawRows.forEach(row => {
+    if (row[0] && row[2]) {
+      draw[String(row[0]).trim()] = String(row[2]).trim();
+    }
+  });
+
+  return { scores: scores, draw: draw };
+}
+
+function saveMatchScore(matchId, awayScore, homeScore) {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('賽程與比分');
+  const rowIndex = Number(matchId) + 1; // 場次 1 在第 2 列
+  if (rowIndex >= 2 && rowIndex <= 65) {
+    sheet.getRange(rowIndex, 9, 1, 2).setValues([[awayScore === null ? '' : awayScore, homeScore === null ? '' : homeScore]]);
+  }
+  return { ok: true };
+}
+
+function saveBracketDraw(slot, teamName) {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('複賽抽籤');
+  const rows = sheet.getRange(2, 1, 16, 1).getValues();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === String(slot).trim()) {
+      sheet.getRange(i + 2, 3).setValue(teamName || '');
+      break;
+    }
+  }
+  return { ok: true };
+}`;
+
+    // =========================================================================
+    // 7. EVENT LISTENERS
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn px-4 py-2 text-sm font-semibold rounded-md bg-navy-800 text-white border border-navy-800 shadow-sm whitespace-nowrap transition-colors duration-150 cursor-pointer'
+          : 'tab-btn px-4 py-2 text-sm font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200 hover:bg-clay-100 hover:text-navy-900 hover:border-clay-500 whitespace-nowrap transition-colors duration-150 cursor-pointer';
+      });
+    }
+
+    function exportCsv() {
+      const { list } = getResolvedMatches();
+      const header = ['場次', '階段', '組別', '比賽日期', '星期', '比賽時間', '比賽地點', '先攻球隊(一壘)', '先攻得分', '後攻得分', '後攻球隊(三壘)', '獲勝隊伍', '狀態'];
+      const rows = list.map(m => [
+        m.id, m.stage, m.group, '2026/' + m.date, m.dow, m.time, m.venue,
+        m.awayTeam, m.awayScore === null ? '' : m.awayScore, m.homeScore === null ? '' : m.homeScore,
+        m.homeTeam, m.winner, m.isDone ? '已完賽' : '未開賽'
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2026_台北城市盃U15_賽況匯出.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 64 場完整賽況 CSV');
+    }
+
+    function loadSampleDemo() {
+      // Populate deterministic sample scores across Day 1 & Knockout so user can preview dynamic standings + bracket advancement
+      const sampleScores = {
+        1: { away: 5, home: 2 }, 2: { away: 3, home: 4 }, 3: { away: 6, home: 4 }, 4: { away: 1, home: 7 },
+        5: { away: 4, home: 3 }, 6: { away: 5, home: 2 }, 7: { away: 6, home: 3 }, 8: { away: 1, home: 8 },
+        9: { away: 7, home: 0 }, 10: { away: 2, home: 5 }, 11: { away: 4, home: 6 }, 12: { away: 3, home: 5 },
+        13: { away: 5, home: 3 }, 14: { away: 2, home: 6 }, 15: { away: 4, home: 5 }, 16: { away: 7, home: 2 },
+        17: { away: 6, home: 1 }, 18: { away: 2, home: 5 }, 19: { away: 8, home: 3 }, 20: { away: 2, home: 7 },
+        21: { away: 4, home: 5 }, 22: { away: 6, home: 2 }, 23: { away: 7, home: 3 }, 24: { away: 1, home: 6 },
+        25: { away: 2, home: 5 }, 26: { away: 6, home: 4 }, 27: { away: 7, home: 3 }, 28: { away: 5, home: 4 },
+        49: { away: 4, home: 6 }, 50: { away: 5, home: 3 }, 51: { away: 7, home: 4 },
+        52: { away: 2, home: 5 }, 53: { away: 6, home: 4 }, 54: { away: 5, home: 3 },
+        55: { away: 3, home: 7 }, 56: { away: 4, home: 2 }, 57: { away: 6, home: 5 },
+        58: { away: 2, home: 4 }, 59: { away: 3, home: 6 }, 60: { away: 4, home: 5 },
+        61: { away: 5, home: 4 }, 62: { away: 3, home: 6 },
+      };
+      const sampleDraw = {
+        '複1': '北市長安', '複2': '日本松山', '複3': '北市重慶', '複4': '韓國京畿道',
+        '複5': '日本和歌山', '複6': '桃園新明', '複7': '新北二重', '複8': '韓國城南',
+        '複9': '北市大附中', '複10': '日本大阪', '複11': '高雄忠孝', '複12': '日本中日本',
+        '複13': '北市興福', '複14': '日本東海', '複15': '韓國首爾', '複16': '日本九州',
+      };
+      state.scores = sampleScores;
+      state.draw = sampleDraw;
+      saveLocalState();
+      renderDrawSlots();
+      renderAll();
+      switchTab('bracket');
+      showToast('已載入模擬比分，可體驗樹狀圖晉級效果（隨時可清空）');
+    }
+
+    function init() {
+      loadLocalState();
+      document.getElementById('gasCodeBlock').textContent = GAS_CODE;
+      renderDrawSlots();
+      renderAll();
+      loadFromGasIfAvailable();
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Header quick entry button
+      document.getElementById('openQuickEntryBtn').addEventListener('click', () => openScoreModal());
+
+      // Bracket highlight search
+      document.getElementById('bracketHighlightInput').addEventListener('input', e => {
+        state.bracketHighlight = e.target.value;
+        const { map } = getResolvedMatches();
+        renderBracket(map);
+      });
+
+      // Toggle Draw Panel
+      document.getElementById('toggleDrawPanelBtn').addEventListener('click', () => {
+        document.getElementById('drawPanel').classList.toggle('hidden');
+      });
+
+      // Draw slot changes (delegated)
+      document.getElementById('drawSlotsGrid').addEventListener('change', e => {
+        if (!e.target.classList.contains('draw-slot-select')) return;
+        const slot = e.target.dataset.slot;
+        const val = e.target.value;
+        if (val) state.draw[slot] = val;
+        else delete state.draw[slot];
+        saveLocalState();
+        syncDrawToGas(slot, val);
+        renderAll();
+        showToast(`已更新 ${slot} 籤位${val ? '：' + val : '（已清空）'}`);
+      });
+
+      // Auto-seed top 2 from each group (1st -> even slots, 2nd -> odd slots)
+      document.getElementById('autoSeedFromStandingsBtn').addEventListener('click', () => {
+        const { list } = getResolvedMatches();
+        const standings = computeGroupStandings(list);
+        const firsts = [];
+        const seconds = [];
+        for (const g of GROUPS) {
+          const rows = standings[g.id];
+          if (rows && rows.length >= 2) {
+            firsts.push(rows[0].name);
+            seconds.push(rows[1].name);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          const evenSlot = '複' + ((i + 1) * 2);
+          const oddSlot = '複' + (i * 2 + 1);
+          state.draw[evenSlot] = firsts[i];
+          state.draw[oddSlot] = seconds[i];
+          syncDrawToGas(evenSlot, firsts[i]);
+          syncDrawToGas(oddSlot, seconds[i]);
+        }
+        saveLocalState();
+        renderDrawSlots();
+        renderAll();
+        showToast('已依目前各組前二名自動填入雙號籤（第一）與單號籤（第二）');
+      });
+
+      document.getElementById('clearDrawBtn').addEventListener('click', () => {
+        state.draw = {};
+        for (let i = 1; i <= 16; i++) syncDrawToGas('複' + i, '');
+        saveLocalState();
+        renderDrawSlots();
+        renderAll();
+        showToast('已清空所有複賽抽籤籤位');
+      });
+
+      // Delegated match edit click (works for both Bracket cards & Schedule table)
+      document.body.addEventListener('click', e => {
+        const btn = e.target.closest('[data-edit-match]');
+        if (btn) {
+          openScoreModal(Number(btn.dataset.editMatch));
+          return;
+        }
+        const teamBtn = e.target.closest('[data-filter-team]');
+        if (teamBtn) {
+          state.filters.query = teamBtn.dataset.filterTeam;
+          state.filters.date = 'ALL';
+          state.filters.venue = 'ALL';
+          state.filters.group = 'ALL';
+          state.filters.status = 'ALL';
+          syncFilterInputs();
+          switchTab('schedule');
+          renderAll();
+          return;
+        }
+        if (e.target.id === 'emptyResetBtn') {
+          resetFilters();
+        }
+      });
+
+      // Schedule Filters
+      document.getElementById('searchQuery').addEventListener('input', e => {
+        state.filters.query = e.target.value;
+        renderAll();
+      });
+      document.getElementById('filterVenue').addEventListener('change', e => {
+        state.filters.venue = e.target.value;
+        renderAll();
+      });
+      document.getElementById('filterGroup').addEventListener('change', e => {
+        state.filters.group = e.target.value;
+        renderAll();
+      });
+      document.querySelectorAll('.date-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.date = btn.dataset.date;
+          syncFilterInputs();
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.status = btn.dataset.status;
+          syncFilterInputs();
+          renderAll();
+        });
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+
+      // Standings group filter pills
+      document.querySelectorAll('.grp-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.standingsGroup = btn.dataset.grpView;
+          document.querySelectorAll('.grp-pill').forEach(b => {
+            const act = b.dataset.grpView === state.standingsGroup;
+            b.className = act
+              ? 'grp-pill px-2.5 py-1 text-xs font-semibold rounded bg-navy-800 text-white cursor-pointer'
+              : 'grp-pill px-2.5 py-1 text-xs font-medium rounded bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer';
+          });
+          renderAll();
+        });
+      });
+
+      // Modal events
+      document.getElementById('closeModalBtn').addEventListener('click', closeScoreModal);
+      document.getElementById('scoreModal').addEventListener('click', e => {
+        if (e.target.id === 'scoreModal') closeScoreModal();
+      });
+      document.getElementById('modalMatchSelect').addEventListener('change', e => {
+        const { map } = getResolvedMatches();
+        populateModalFields(map[Number(e.target.value)]);
+      });
+      document.getElementById('scoreForm').addEventListener('submit', e => {
+        e.preventDefault();
+        saveCurrentModalScore(false);
+      });
+      document.getElementById('saveAndNextBtn').addEventListener('click', () => {
+        saveCurrentModalScore(true);
+      });
+      document.getElementById('clearSingleScoreBtn').addEventListener('click', () => {
+        const id = Number(document.getElementById('modalMatchSelect').value);
+        delete state.scores[id];
+        saveLocalState();
+        syncScoreToGas(id, null, null);
+        renderAll();
+        const { map } = getResolvedMatches();
+        populateModalFields(map[id]);
+        showToast(`已清除場次 ${id} 比分`);
+      });
+
+      // Deploy tab actions
+      document.getElementById('copyGasCodeBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(GAS_CODE).then(() => showToast('已複製 Code.gs 程式碼'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = GAS_CODE;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已複製 Code.gs 程式碼');
+        }
+      });
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+      document.getElementById('loadDemoBtn').addEventListener('click', loadSampleDemo);
+      document.getElementById('clearAllScoresBtn').addEventListener('click', () => {
+        state.scores = {};
+        state.draw = {};
+        saveLocalState();
+        renderDrawSlots();
+        renderAll();
+        showToast('已清空本機比分與複賽籤位');
+      });
+    }
+
+    function syncFilterInputs() {
+      document.getElementById('searchQuery').value = state.filters.query;
+      document.getElementById('filterVenue').value = state.filters.venue;
+      document.getElementById('filterGroup').value = state.filters.group;
+
+      document.querySelectorAll('.date-pill').forEach(b => {
+        const act = b.dataset.date === state.filters.date;
+        b.className = act
+          ? 'date-pill px-2.5 py-1 text-xs font-semibold rounded bg-navy-800 text-white cursor-pointer'
+          : 'date-pill px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      document.querySelectorAll('.status-pill').forEach(b => {
+        const act = b.dataset.status === state.filters.status;
+        b.className = act
+          ? 'status-pill flex-1 py-1.5 text-xs font-semibold bg-navy-800 text-white cursor-pointer'
+          : 'status-pill flex-1 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer';
+      });
+    }
+
+    function resetFilters() {
+      state.filters = { query: '', venue: 'ALL', group: 'ALL', date: 'ALL', status: 'ALL' };
+      syncFilterInputs();
+      renderAll();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
