@@ -637,6 +637,36 @@
     </div>
   </div>
 
+  <!-- Admin PIN Verification Modal -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="bg-white rounded-lg border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3 bg-navy-800 text-white flex items-center justify-between">
+        <div>
+          <h3 id="pinModalTitle" class="text-sm font-bold">賽事管理員驗證</h3>
+          <p class="text-xs text-navy-100 mt-0.5">公開瀏覽免登入；修改賽況需輸入管理密碼</p>
+        </div>
+        <button id="closePinModalBtn" type="button" class="w-8 h-8 flex items-center justify-center rounded hover:bg-navy-700 text-white cursor-pointer" aria-label="關閉視窗">✕</button>
+      </div>
+      <form id="adminPinForm" class="p-4 space-y-3">
+        <div>
+          <label for="inputAdminPin" class="block text-xs font-medium text-slate-600 mb-1">管理密碼</label>
+          <input
+            id="inputAdminPin"
+            type="password"
+            autocomplete="current-password"
+            placeholder="請輸入後端管理密碼"
+            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-navy-800"
+          />
+        </div>
+        <div id="pinValidationMsg" class="hidden text-xs text-crimson-600 font-medium"></div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelPinBtn" type="button" class="px-3 py-2 text-xs font-medium text-slate-600 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer">取消</button>
+          <button id="submitPinBtn" type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-navy-800 rounded-md hover:bg-navy-900 cursor-pointer">驗證並繼續</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Non-blocking Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-navy-900 text-white text-xs font-medium px-4 py-2.5 rounded-md shadow-lg transition-opacity"></div>
 
@@ -1274,21 +1304,55 @@
     // =========================================================================
     // 5. SCORE MODAL LOGIC (RAPID SEQUENTIAL ENTRY)
     // =========================================================================
+    const ADMIN_PIN_STORAGE_KEY = 'u15_admin_pin_v1';
+    let pendingAdminCallback = null;
+
+    function getAdminPin() {
+      try {
+        return sessionStorage.getItem(ADMIN_PIN_STORAGE_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setAdminPin(pin) {
+      try {
+        if (pin) sessionStorage.setItem(ADMIN_PIN_STORAGE_KEY, pin);
+        else sessionStorage.removeItem(ADMIN_PIN_STORAGE_KEY);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function requireAdminAuth(callback) {
+      if (isGasEnv || getAdminPin()) {
+        callback();
+        return;
+      }
+      pendingAdminCallback = callback;
+      document.getElementById('inputAdminPin').value = '';
+      document.getElementById('pinValidationMsg').classList.add('hidden');
+      document.getElementById('adminPinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputAdminPin').focus(), 40);
+    }
+
     function openScoreModal(matchId) {
-      const { list, map } = getResolvedMatches();
-      const targetId = matchId || (list.find(m => !m.isDone)?.id || 1);
-      state.modalMatchId = targetId;
+      requireAdminAuth(() => {
+        const { list, map } = getResolvedMatches();
+        const targetId = matchId || (list.find(m => !m.isDone)?.id || 1);
+        state.modalMatchId = targetId;
 
-      const sel = document.getElementById('modalMatchSelect');
-      sel.innerHTML = list.map(m => {
-        const mark = m.isDone ? ` [${m.awayScore}:${m.homeScore}]` : '';
-        return `<option value="${m.id}">場次 ${m.id} (${m.date} ${m.time}) ${m.awayTeam} vs ${m.homeTeam}${mark}</option>`;
-      }).join('');
-      sel.value = String(targetId);
+        const sel = document.getElementById('modalMatchSelect');
+        sel.innerHTML = list.map(m => {
+          const mark = m.isDone ? ` [${m.awayScore}:${m.homeScore}]` : '';
+          return `<option value="${m.id}">場次 ${m.id} (${m.date} ${m.time}) ${m.awayTeam} vs ${m.homeTeam}${mark}</option>`;
+        }).join('');
+        sel.value = String(targetId);
 
-      populateModalFields(map[targetId]);
-      document.getElementById('scoreModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('inputAwayScore').focus(), 40);
+        populateModalFields(map[targetId]);
+        document.getElementById('scoreModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('inputAwayScore').focus(), 40);
+      });
     }
 
     function populateModalFields(m) {
@@ -1350,6 +1414,26 @@
     // =========================================================================
     // 6. GOOGLE APPS SCRIPT (GAS) SYNC BRIDGE & CODE GENERATOR
     // =========================================================================
+    function postGasAction(payload, failMsg) {
+      if (!GAS_API_URL) return;
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, pin: getAdminPin() }),
+      })
+        .then(res => res.json())
+        .then(res => {
+          if (res && res.ok) return;
+          if (res && res.error === 'AUTH_REQUIRED') {
+            setAdminPin('');
+            showToast('管理密碼驗證失敗，請重新輸入密碼後再試');
+            return;
+          }
+          showToast(failMsg);
+        })
+        .catch(() => showToast(failMsg + '，目前保留於本機'));
+    }
+
     function syncScoreToGas(matchId, awayScore, homeScore) {
       if (isGasEnv) {
         google.script.run
@@ -1357,18 +1441,7 @@
           .saveMatchScore(matchId, awayScore, homeScore);
         return;
       }
-      if (GAS_API_URL) {
-        fetch(GAS_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveScore', matchId, awayScore, homeScore }),
-        })
-          .then(res => res.json())
-          .then(res => {
-            if (!res || !res.ok) showToast('同步至 Google Sheets 失敗');
-          })
-          .catch(() => showToast('同步至 Google Sheets 失敗，目前保留於本機'));
-      }
+      postGasAction({ action: 'saveScore', matchId, awayScore, homeScore }, '同步至 Google Sheets 失敗');
     }
 
     function syncDrawToGas(slot, teamName) {
@@ -1378,18 +1451,7 @@
           .saveBracketDraw(slot, teamName);
         return;
       }
-      if (GAS_API_URL) {
-        fetch(GAS_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveDraw', slot, teamName }),
-        })
-          .then(res => res.json())
-          .then(res => {
-            if (!res || !res.ok) showToast('複賽籤位同步失敗');
-          })
-          .catch(() => showToast('複賽籤位同步失敗，目前保留於本機'));
-      }
+      postGasAction({ action: 'saveDraw', slot, teamName }, '複賽籤位同步失敗');
     }
 
     function loadFromGasIfAvailable() {
@@ -1577,9 +1639,62 @@ function saveBracketDraw(slot, teamName) {
         renderBracket(map);
       });
 
-      // Toggle Draw Panel
+      // Toggle Draw Panel (requires admin verification before opening)
       document.getElementById('toggleDrawPanelBtn').addEventListener('click', () => {
-        document.getElementById('drawPanel').classList.toggle('hidden');
+        const panel = document.getElementById('drawPanel');
+        if (!panel.classList.contains('hidden')) {
+          panel.classList.add('hidden');
+          return;
+        }
+        requireAdminAuth(() => panel.classList.remove('hidden'));
+      });
+
+      // Admin PIN Modal events
+      function closePinModal() {
+        document.getElementById('adminPinModal').classList.add('hidden');
+        pendingAdminCallback = null;
+      }
+      document.getElementById('closePinModalBtn').addEventListener('click', closePinModal);
+      document.getElementById('cancelPinBtn').addEventListener('click', closePinModal);
+      document.getElementById('adminPinModal').addEventListener('click', e => {
+        if (e.target.id === 'adminPinModal') closePinModal();
+      });
+      document.getElementById('adminPinForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const pin = document.getElementById('inputAdminPin').value.trim();
+        const errEl = document.getElementById('pinValidationMsg');
+        const submitBtn = document.getElementById('submitPinBtn');
+        if (!pin) {
+          errEl.textContent = '請輸入管理密碼。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = '驗證中...';
+        try {
+          const res = await fetch(GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verifyPin', pin }),
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            setAdminPin(pin);
+            const cb = pendingAdminCallback;
+            closePinModal();
+            showToast('管理員驗證成功');
+            if (cb) cb();
+          } else {
+            errEl.textContent = '管理密碼錯誤，請重新輸入。';
+            errEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          errEl.textContent = '無法連線驗證伺服器，請稍後再試。';
+          errEl.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '驗證並繼續';
+        }
       });
 
       // Draw slot changes (delegated)

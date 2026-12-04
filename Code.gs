@@ -2,6 +2,7 @@
 // 綁定試算表 ID：1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ
 
 const SPREADSHEET_ID = '1SkCMRKwuuvL3F_P4H5LLKJufQxNdfSHF29_iQkUBzOQ';
+const ADMIN_PIN = 'enix';
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'data') {
@@ -19,6 +20,18 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const pin = String(payload.pin || '');
+
+    if (payload.action === 'verifyPin') {
+      return ContentService.createTextOutput(JSON.stringify({ ok: pin === ADMIN_PIN }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (pin !== ADMIN_PIN) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'AUTH_REQUIRED' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     let result = { ok: false, error: 'Unknown action' };
     if (payload.action === 'saveScore') {
       result = saveMatchScore(payload.matchId, payload.awayScore, payload.homeScore);
